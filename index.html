@@ -3,7 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YEONG</title>
+    <title>YEONG — marks, silences, and me</title>
+    <meta name="description" content="YEONG — marks, silences, and me. A virtual gallery of paintings.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="YEONG — marks, silences, and me">
+    <meta property="og:description" content="A virtual gallery of paintings.">
+    <!-- TODO (artist): social scrapers need an ABSOLUTE url here. Once the site is online, change
+         no.07.jpg to e.g. https://YOUR-DOMAIN/no.07.jpg (and add an og:url line). -->
+    <meta property="og:image" content="no.07.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cdefs%3E%3CradialGradient%20id='g'%3E%3Cstop%20offset='0'%20stop-color='%23f3eedf'%20stop-opacity='.55'/%3E%3Cstop%20offset='1'%20stop-color='%23f3eedf'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23080806'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='12'%20fill='url%28%23g%29'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='4.2'%20fill='%23ece7d9'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- FIX: preload the real font files so the cover never flashes fallback type -->
@@ -14,6 +23,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;1,200;1,300;1,400&family=DM+Mono:wght@300&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
     <!-- Noto Serif SC only for the one Chinese work title (subset via &text=) -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&text=%E6%88%91%E6%80%80%E7%96%91%E4%BA%BA%E4%BB%AC%E7%9A%84%E7%94%9F%E6%B4%BB%E6%9C%89%E6%89%80%E6%8E%A9%E9%A5%B0&display=swap" rel="stylesheet">
+    <!-- Noto Serif KR for the new series title -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -59,7 +70,7 @@
             width: 560px; height: 560px;
             z-index: 300;
             pointer-events: none;
-            background: radial-gradient(circle, rgba(240,237,230,.11) 0%, rgba(240,237,230,.045) 32%, transparent 62%);
+            background: radial-gradient(circle, rgba(240,237,230,.05) 0%, rgba(240,237,230,.02) 32%, transparent 62%);
             mix-blend-mode: screen;
             opacity: 0;
             transition: opacity 1.2s ease;
@@ -150,18 +161,6 @@
             text-decoration: none; transition: color .3s;
         }
         .tb-logo:hover { color: rgba(240,237,230,.9); }
-        .tb-right {
-            display: flex; align-items: center; gap: 28px;
-        }
-        #bgm-toggle, #notes-open {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px; letter-spacing: .18em;
-            color: var(--dim); text-transform: lowercase;
-            background: none; border: none;
-            padding: 8px 2px;
-            transition: color .3s;
-        }
-        #bgm-toggle:hover, #notes-open:hover { color: var(--ink); }
 
         /* ── ROOM ── */
         #room {
@@ -174,15 +173,6 @@
             content: '';
             position: absolute; inset: 0; z-index: 2;
             background: radial-gradient(ellipse at center, transparent 40%, rgba(8,8,6,.7) 100%);
-            pointer-events: none;
-        }
-
-        #room::after {
-            content: '';
-            position: absolute; inset: 0; z-index: 1;
-            background:
-                linear-gradient(to right, transparent calc(50% - .5px), rgba(240,237,230,.03) calc(50% - .5px), rgba(240,237,230,.03) calc(50% + .5px), transparent calc(50% + .5px)),
-                linear-gradient(to bottom, transparent calc(50% - .5px), rgba(240,237,230,.03) calc(50% - .5px), rgba(240,237,230,.03) calc(50% + .5px), transparent calc(50% + .5px));
             pointer-events: none;
         }
 
@@ -202,8 +192,8 @@
             position: relative;
             box-shadow:
                 0 0 0 1px rgba(240,237,230,.04),
-                0 8px 40px rgba(0,0,0,.6),
-                0 2px 8px rgba(0,0,0,.4);
+                calc(var(--shx, 0) * 1px) calc(var(--shy, 12) * 1px) 40px rgba(0,0,0,.6),
+                calc(var(--shx, 0) * 0.5px) calc(var(--shy, 12) * 0.5px) 8px rgba(0,0,0,.4);
             transition: box-shadow .6s ease;
             min-height: 50px;
             transform-style: preserve-3d;
@@ -213,8 +203,8 @@
         .piece:hover .piece-inner {
             box-shadow:
                 0 0 0 1px rgba(240,237,230,.1),
-                0 16px 64px rgba(0,0,0,.7),
-                0 4px 16px rgba(0,0,0,.5);
+                calc(var(--shx, 0) * 1.4px) calc(var(--shy, 12) * 1.4px) 64px rgba(0,0,0,.7),
+                calc(var(--shx, 0) * 0.7px) calc(var(--shy, 12) * 0.7px) 16px rgba(0,0,0,.5);
         }
 
         /* --lit (0..1) is set per piece from its distance to the lamp (JS).
@@ -240,34 +230,36 @@
             letter-spacing: .01em;
             color: rgba(240,237,230,.88);
             text-transform: lowercase;
-            opacity: 0;
+            opacity: calc(var(--lit, 0) * var(--lit, 0) * var(--lit, 0));   /* appears as the lamp arrives */
             transition: opacity .4s ease;
             pointer-events: none;
             text-shadow: 0 2px 14px rgba(0,0,0,.85);
             z-index: 30;
         }
-        .piece:hover .piece-label { opacity: 1; }
+        .piece:hover .piece-label, .piece.selected .piece-label { opacity: 1; }
+        body.hushed .piece:not(:hover) .piece-label { opacity: 0; transition: opacity 1.4s ease; }
 
         /* depth: near pieces are larger, sit in front and move more with the cursor;
            far pieces are smaller, a little soft and never quite fully lit.
            (data-depth on each .piece drives the parallax in JS) */
-        #p-ecstasy   { top: 17vh; left: 50vw; width: clamp(100px, 13vw, 200px); z-index: 11; }
-        #p-greydays  { top: 42vh; left: 20vw; width: clamp(70px, 8.5vw, 130px);  z-index: 7;  --blur: .7; --bk: .82; }
-        #p-elsewhere { top: 38vh; left: 80vw; width: clamp(110px, 15vw, 230px);  z-index: 12; }
-        #p-untitled  { top: 55vh; left: 50vw; width: clamp(140px, 22vw, 310px);  z-index: 14; }
-        #p-growth    { top: 78vh; left: 28vw; width: clamp(60px, 7.5vw, 115px);  z-index: 6;  --blur: .8; --bk: .8; }
-        #p-dream     { top: 76vh; left: 74vw; width: clamp(70px, 8vw, 125px);    z-index: 8;  --blur: .5; --bk: .86; }
+        /* THE HANG — three anchors share one eye line (centres at 52vh, evenly spaced at 20 / 50 / 80vw);
+           the four smaller works sit off the line, high and low, so the eye travels between them. */
+        #p-ecstasy   { top: 52vh; left: 20vw; width: clamp(100px, 13vw, 200px); z-index: 11; }                     /* anchor */
+        #p-untitled  { top: 52vh; left: 50vw; width: clamp(140px, 22vw, 310px);  z-index: 14; }                    /* anchor */
+        #p-elsewhere { top: 52vh; left: 80vw; width: clamp(110px, 15vw, 230px);  z-index: 12; }                    /* anchor */
+        #p-imsanbu   { top: 21vh; left: 8vw;  width: clamp(90px, 12vw, 180px);   z-index: 10; }                    /* off the line · high left */
+        #p-greydays  { top: 17vh; left: 67vw; width: clamp(70px, 8.5vw, 130px);  z-index: 7;  --blur: .7; --bk: .82; } /* off the line · high right */
+        #p-growth    { top: 84vh; left: 35vw; width: clamp(60px, 7.5vw, 115px);  z-index: 6;  --blur: .8; --bk: .8; }  /* off the line · low left */
+        #p-dream     { top: 82vh; left: 91vw; width: clamp(70px, 8vw, 125px);    z-index: 8;  --blur: .5; --bk: .86; } /* off the line · low right */
 
         /* drift animations */
-        @keyframes d1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-3px, 4px)} }
-        @keyframes d2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(4px,-3px)} }
-        @keyframes d3 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(-2px,-4px)} 66%{transform:translate(3px,2px)} }
-        @keyframes breathe { 0%,100%{opacity:.82} 50%{opacity:1} }
+        @keyframes d1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-8px, 10px)} }
+        @keyframes d2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(10px,-8px)} }
+        @keyframes d3 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(-9px,-10px)} 66%{transform:translate(8px,9px)} }
 
-        .drift-a { animation: d1 16s ease-in-out infinite; }
-        .drift-b { animation: d2 20s ease-in-out infinite; }
-        .drift-c { animation: d3 13s ease-in-out infinite; }
-        .breathe { animation: breathe 10s ease-in-out infinite; }
+        .drift-a { animation: d1 16s ease-in-out infinite; animation-delay: -4s; }
+        .drift-b { animation: d2 20s ease-in-out infinite; animation-delay: -9s; }
+        .drift-c { animation: d3 13s ease-in-out infinite; animation-delay: -2s; }
 
         .piece.faded { opacity: 0 !important; pointer-events: none !important; transition: opacity .8s ease !important; }
         .piece.selected { opacity: 1 !important; z-index: 200 !important; }
@@ -277,37 +269,45 @@
             position: fixed; inset: 0; z-index: 600;
             background: var(--bg);
             overflow-y: auto; overflow-x: hidden;
+            scroll-snap-type: y proximity;
             opacity: 0; visibility: hidden;
             transition: opacity 1.2s ease, visibility 1.2s;
             padding: 0;
         }
         #gallery.open { opacity: 1; visibility: visible; }
 
-        .gallery-header {
+        /* slim bar: counter + back link only. It floats over the page without taking space
+           (margin-bottom: -56px), so the first wall starts at the very top of the scroll. */
+        .gallery-bar {
             position: sticky; top: 0; z-index: 850;
-            display: flex; justify-content: space-between; align-items: flex-end;
-            padding: 40px 56px 32px;
-            border-bottom: 1px solid rgba(240,237,230,.06);
-            background: rgba(8,8,6,.9);
-            backdrop-filter: blur(16px);
+            height: 56px; margin-bottom: -56px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 56px;
+            background: linear-gradient(to bottom, rgba(8,8,6,.92), rgba(8,8,6,0));
+            pointer-events: none;
+        }
+        .gallery-bar > * { pointer-events: auto; }
+        /* title + statement live on the first wall and scroll away with it */
+        .gallery-intro {
+            position: absolute; top: 64px; left: 0; right: 0; z-index: 5;
+            max-width: 1100px; margin: 0 auto; padding: 0 6vw;
+            pointer-events: none;
         }
         .gallery-series-name {
-            font-size: clamp(24px, 4vw, 52px);
+            font-size: clamp(24px, min(4vw, 6svh), 52px);
             font-weight: 200; font-style: italic;
             letter-spacing: -.01em; line-height: 1;
             color: var(--ink);
         }
-        .gallery-back {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px; letter-spacing: .2em;
-            color: var(--dim); text-transform: lowercase;
-            background: none; border: none;
-            transition: color .3s; padding: 10px 4px;
-        }
-        .gallery-back:hover { color: var(--ink); }
-        ::view-transition-old(piece-hero), ::view-transition-new(piece-hero) { animation-duration: .7s; }
-        .gh-left { min-width: 0; }
-        .gh-right { display: flex; align-items: center; gap: 26px; }
+        /* the series title is the way back: no button, tap the name (Esc works too) */
+        .gallery-series-name, .descent-title, .descent-foot-title { cursor: pointer; }
+        .gallery-series-name:hover, .descent-title:hover, .descent-foot-title:hover { opacity: .65; }
+        /* hero morph: the geometry (group) and the cross-fade (old/new) must share one duration and
+           easing, otherwise the image jumps to its place and then fades — that was the stutter. */
+        ::view-transition-group(piece-hero) { animation-duration: .85s; animation-timing-function: cubic-bezier(.25,1,.5,1); }
+        ::view-transition-old(piece-hero), ::view-transition-new(piece-hero) { animation-duration: .85s; animation-timing-function: ease-in-out; }
+        ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; }
+        #gallery.vt-instant, #descent.vt-instant { transition: none; }   /* inside a view transition the transition does the fading */
         .gallery-statement {
             font-size: 17px; font-style: italic; font-weight: 300;
             color: rgba(240,237,230,.55); margin-top: 10px; line-height: 1.45;
@@ -321,42 +321,42 @@
         .gallery-works {
             display: flex; flex-direction: column;
             align-items: center;
-            gap: 20vh;
-            padding: 14vh 10vw 20vh;
-            max-width: 900px;
+            gap: 0;
+            padding: 0 6vw 12vh;
+            max-width: 1100px;
             margin: 0 auto;
         }
 
+        /* every work hangs on the same eye line: one full-height wall per work, the picture centred
+           at ~52% of the screen, one shared height cap for all (no per-work widths, no invented sizes) */
         .work-item {
             width: 100%;
-            opacity: 0; transform: translateY(32px);
-            transition: opacity 1s ease, transform 1s cubic-bezier(.16,1,.3,1);
+            min-height: 100vh; min-height: 100svh;
+            display: flex; align-items: center; justify-content: center;
+            padding-top: 4vh; padding-top: 4svh;
+            opacity: var(--lit, .35);
+            scroll-snap-align: center;
+            transition: opacity 1.6s ease;
         }
-        .work-item.in { opacity: 1; transform: none; }
-
-        .work-frame { width: fit-content; max-width: 86%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
-        .work-item:nth-child(odd)  .work-frame { margin-left: 0; margin-right: auto; }
-        .work-item:nth-child(even) .work-frame { margin-left: auto; margin-right: 0; max-width: 70%; }
-        .work-item:nth-child(3n)   .work-frame { max-width: 78%; }
+        .work-frame { position: relative; display: flex; justify-content: center; max-width: 100%; }
         .work-item img {
             width: auto; height: auto; max-width: 100%;
-            max-height: 82vh; max-height: 82svh;
+            max-height: 64vh; max-height: 64svh;
             display: block;
             box-shadow: 0 20px 80px rgba(0,0,0,.5);
-            filter: brightness(.9);
-            transition: filter .5s ease, transform .5s ease;
+            transition: transform .5s ease;
         }
         .work-item:hover img {
-            filter: brightness(1);
             transform: scale(1.005);
         }
 
         .work-info {
+            /* hangs below the picture without moving it off the eye line */
+            position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+            width: max-content; max-width: 100%;
             margin-top: 20px; padding: 0 2px;
             display: flex; justify-content: space-between; align-items: baseline;
-            opacity: 0; transition: opacity .8s ease .3s;
         }
-        .work-item.in .work-info { opacity: 1; }
 
         .work-title {
             font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
@@ -366,9 +366,9 @@
             max-width: 70%;
         }
         .work-meta {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px; letter-spacing: .12em;
-            color: var(--dim); text-align: right;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 15px; font-weight: 400; letter-spacing: .05em;
+            color: rgba(240,237,230,.55); text-align: right;
             line-height: 1.8;
         }
 
@@ -407,20 +407,20 @@
         .lb-caption.shown { opacity: 1; }
         .lb-caption-title {
             font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-            font-size: 16px; font-style: italic; font-weight: 400;
-            color: rgba(240,237,230,.7); margin-bottom: 6px;
-            max-width: 480px; line-height: 1.5;
+            font-size: 20px; font-style: italic; font-weight: 400;
+            color: rgba(240,237,230,.85); margin-bottom: 6px;
+            max-width: 480px; line-height: 1.4;
         }
         .lb-caption-meta {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px; letter-spacing: .12em;
-            color: rgba(240,237,230,.25);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 14px; font-weight: 400; letter-spacing: .05em;
+            color: rgba(240,237,230,.5);
         }
 
         #lb-close {
             position: absolute; top: 28px; right: 44px;
-            font-family: 'DM Mono', monospace;
-            font-size: 11px; letter-spacing: .2em;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 15px; font-weight: 400; letter-spacing: .05em;
             color: rgba(240,237,230,.4);
             background: none; border: none;
             transition: color .3s;
@@ -436,8 +436,8 @@
             z-index: 830;
         }
         .lb-nav button {
-            font-family: 'DM Mono', monospace;
-            font-size: 11px; letter-spacing: .15em;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 15px; font-weight: 400; letter-spacing: .05em;
             color: rgba(240,237,230,.45);
             background: none; border: none;
             padding: 10px 8px; transition: color .3s;
@@ -446,14 +446,21 @@
 
         /* ── FOOTER ── */
         #footer {
-            position: fixed; bottom: 28px; left: 50%;
+            position: fixed; bottom: 22px; left: 50%;
             transform: translateX(-50%); z-index: 400;
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            text-align: center; max-width: min(520px, 80vw);
             opacity: 0; transition: opacity 1s ease .4s;
         }
+        #footer[hidden] { display: none; }
         #footer.visible { opacity: 1; }
+        .footer-about {
+            font-style: italic; font-weight: 300; font-size: 15px; line-height: 1.45;
+            color: rgba(240,237,230,.55);
+        }
         #footer a {
             font-family: 'DM Mono', monospace;
-            font-size: 8px; letter-spacing: .2em;
+            font-size: 11px; letter-spacing: .2em;
             color: var(--dim); text-decoration: none; text-transform: lowercase;
             transition: color .3s;
         }
@@ -471,149 +478,12 @@
             padding: 9px 13px 10px; max-width: 160px;
             box-shadow: 0 8px 24px rgba(0,0,0,.55);
         }
-        .note::before {
-            content: ''; position: absolute; top: -9px; left: 50%;
-            transform: translateX(-50%) rotate(3deg);
-            width: 46px; height: 17px;
-            background: rgba(232,226,210,.16);
-            border-left: 1px dashed rgba(240,237,230,.18);
-            border-right: 1px dashed rgba(240,237,230,.18);
-        }
         #p-ecstasy .note   { top: -34px; right: -128px; transform: rotate(5deg); }
         #p-elsewhere .note { top: -28px; left: -138px; transform: rotate(-4deg); }
         #p-growth .note    { top: -24px; left: -128px; transform: rotate(6deg); }
 
-        /* washi tape across every frame */
-        .piece-inner::before {
-            content: ''; position: absolute; top: -11px; left: 50%;
-            width: 72px; height: 22px; z-index: 6; pointer-events: none;
-            background:
-                repeating-linear-gradient(45deg, rgba(240,237,230,.05) 0 6px, transparent 6px 12px),
-                rgba(232,226,210,.13);
-            border-left: 1px dashed rgba(240,237,230,.16);
-            border-right: 1px dashed rgba(240,237,230,.16);
-            box-shadow: 0 1px 4px rgba(0,0,0,.35);
-            transform: translateX(-50%) rotate(-4deg);
-        }
-        #p-greydays .piece-inner::before { transform: translateX(-50%) rotate(5deg); }
-        #p-elsewhere .piece-inner::before { transform: translateX(-50%) rotate(-2deg); width: 60px; }
-        #p-dream .piece-inner::before { transform: translateX(-50%) rotate(6deg); width: 56px; }
-
-        /* lightbox caption as a paper slip */
-        .lb-caption {
-            position: absolute; bottom: 36px; left: 56px;
-            z-index: 830; max-width: 420px;
-            opacity: 0; transition: opacity .4s ease;
-            background: #ece7d9;
-            padding: 16px 20px 13px;
-            transform: rotate(-1.2deg);
-            box-shadow: 0 12px 36px rgba(0,0,0,.55);
-        }
-        .lb-caption.shown { opacity: 1; }
-        .lb-caption::before {
-            content: ''; position: absolute; top: -10px; left: 50%;
-            transform: translateX(-50%) rotate(-3deg);
-            width: 64px; height: 20px;
-            background: rgba(120,115,100,.28);
-            border-left: 1px dashed rgba(60,58,50,.25);
-            border-right: 1px dashed rgba(60,58,50,.25);
-        }
-        .lb-caption-title { color: #2b2b25; }
-        .lb-caption-meta { color: rgba(43,43,37,.55); }
-
-        /* ── NOTES / FIELD NOTES overlay ── */
-        #notes {
-            position: fixed; inset: 0; z-index: 700;
-            background: #0b0b09;
-            overflow-y: auto;
-            opacity: 0; visibility: hidden;
-            transition: opacity .9s ease, visibility .9s;
-        }
-        #notes.open { opacity: 1; visibility: visible; }
-        .notes-head {
-            position: sticky; top: 0; z-index: 5;
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 32px 48px 24px;
-            background: rgba(11,11,9,.88);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(240,237,230,.06);
-        }
-        .notes-head .nh-title {
-            font-family: 'Caveat', cursive; font-size: 26px;
-            color: rgba(240,237,230,.85);
-            transform: rotate(-2deg); display: inline-block;
-        }
-        .notes-head .nh-title small {
-            font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .2em;
-            color: var(--dim); display: block; margin-top: 6px; transform: none;
-        }
-        #notes-close {
-            font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .2em;
-            color: var(--dim); text-transform: lowercase; background: none; border: none;
-            padding: 8px 2px;
-            transition: color .3s;
-        }
-        #notes-close:hover { color: var(--ink); }
-        .notes-board {
-            display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
-            gap: 56px 48px; padding: 8vh 8vw 14vh; max-width: 1100px; margin: 0 auto;
-        }
-        .polaroid {
-            background: #f1ede1; padding: 12px 12px 14px; margin: 0;
-            box-shadow: 0 18px 50px rgba(0,0,0,.55);
-            position: relative;
-            transition: transform .5s cubic-bezier(.16,1,.3,1);
-        }
-        .polaroid::before {
-            content: ''; position: absolute; top: -11px; left: 50%;
-            transform: translateX(-50%) rotate(2deg);
-            width: 76px; height: 22px; background: rgba(150,145,130,.35);
-            border-left: 1px dashed rgba(90,86,74,.3);
-            border-right: 1px dashed rgba(90,86,74,.3);
-        }
-        .polaroid img { width: 220px; height: 220px; object-fit: cover; display: block; filter: sepia(.25) contrast(.95); }
-        .polaroid figcaption {
-            font-family: 'Caveat', cursive; font-size: 19px; color: #33332c;
-            text-align: center; padding-top: 10px;
-        }
-        .r1 { transform: rotate(-3deg); } .r2 { transform: rotate(2.5deg); }
-        .r3 { transform: rotate(-1.5deg); } .r4 { transform: rotate(3deg); }
-        .r5 { transform: rotate(-2.5deg); } .r6 { transform: rotate(1.8deg); }
-        .polaroid:hover, .scrap-card:hover, .ticket:hover { transform: rotate(0deg) translateY(-6px); }
-        .scrap-card {
-            background: rgba(20,20,18,.9); border: 1px solid rgba(240,237,230,.09);
-            padding: 22px 26px; max-width: 250px; position: relative;
-            box-shadow: 0 14px 40px rgba(0,0,0,.5);
-            transition: transform .5s cubic-bezier(.16,1,.3,1);
-        }
-        .scrap-card::before {
-            content: ''; position: absolute; top: -10px; left: 50%;
-            transform: translateX(-50%) rotate(-4deg);
-            width: 60px; height: 19px; background: rgba(232,226,210,.14);
-            border-left: 1px dashed rgba(240,237,230,.16);
-            border-right: 1px dashed rgba(240,237,230,.16);
-        }
-        .scrap-card h4 {
-            font-family: 'Caveat', cursive; font-size: 22px; font-weight: 600;
-            color: rgba(240,237,230,.9); margin-bottom: 10px;
-        }
-        .scrap-card p {
-            font-family: 'Caveat', cursive; font-size: 18px; line-height: 1.5;
-            color: rgba(240,237,230,.62);
-        }
-        .ticket {
-            border: 1px dashed rgba(240,237,230,.25); padding: 20px 30px;
-            text-align: center; position: relative; background: rgba(20,20,18,.6);
-            transition: transform .5s cubic-bezier(.16,1,.3,1);
-        }
-        .ticket span {
-            font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .3em;
-            color: var(--dim); text-transform: uppercase; display: block; margin-bottom: 8px;
-        }
-        .ticket strong {
-            font-family: 'Caveat', cursive; font-size: 24px; font-weight: 600;
-            color: rgba(240,237,230,.85);
-        }
+        /* lightbox caption: plain text on the dark — no paper, tape or tilt */
+        .lb-caption { max-width: 460px; }
 
         /* ── LAMP / HUSH / ZOOM (patch) ── */
         .note {
@@ -645,7 +515,6 @@
             font-size: 21px; color: rgba(233,227,211,.88);
             padding: 0; max-width: 190px;
         }
-        #p-ecstasy .note::before { display: none; }
         .note-date {
             display: block; margin-top: 5px;
             font-family: 'DM Mono', monospace; font-size: 10px;
@@ -681,7 +550,7 @@
                 transition: opacity 1.2s ease .2s;
                 transform: none !important;
             }
-            #p-ecstasy, #p-greydays, #p-elsewhere, #p-untitled, #p-growth, #p-dream {
+            #p-ecstasy, #p-greydays, #p-elsewhere, #p-untitled, #p-growth, #p-dream, #p-imsanbu {
                 position: relative !important; top: auto !important; left: auto !important;
                 transform: none !important; display: block;
                 margin-top: 64px !important; margin-bottom: 118px !important;
@@ -692,13 +561,13 @@
             #p-untitled  { width: 82vw !important; margin-left: auto !important; margin-right: 5vw !important; }
             #p-growth    { width: 55vw !important; margin-left: 8vw !important;  margin-right: auto !important; }
             #p-dream     { width: 62vw !important; margin-left: auto !important; margin-right: 9vw !important; }
+            #p-imsanbu   { width: 68vw !important; margin-left: 7vw !important;  margin-right: auto !important; }
             .piece-label {
                 opacity: 1 !important;
                 bottom: -44px;
                 font-size: 16px;
                 color: rgba(240,237,230,.78);
             }
-            #room::after { display: none; }
 
             #footer {
                 position: relative !important;
@@ -706,10 +575,13 @@
                 text-align: center; margin-top: 40px; padding-bottom: 40px;
             }
 
-            .gallery-header { padding: 28px 24px 20px; }
-            .gallery-works { padding: 10vh 24px 16vh; gap: 12vh; }
+            .gallery-bar { padding: 0 24px; }
+            .gallery-intro { top: 56px; padding: 0 24px; }
+            .gallery-works { padding: 0 24px 12vh; gap: 0; }
+            .work-item img { max-height: 58vh; max-height: 58svh; }
             .lb-img-wrap { padding: 64px 20px 90px; }
-            .lb-caption { left: 20px; bottom: 24px; }
+            .lb-caption { left: 20px; bottom: 24px; max-width: calc(100vw - 180px); }
+            .lb-caption-title { font-size: 17px; }
             .lb-nav { right: 20px; bottom: 24px; }
             #topbar { padding: 16px 24px; position: fixed; background: linear-gradient(to bottom, rgba(8,8,6,.85), rgba(8,8,6,0)); }
             #lb-close { right: 24px; top: 24px; font-size: 11px; }
@@ -720,14 +592,90 @@
                 font-size: 14px; padding: 6px 10px 7px; max-width: 170px;
                 opacity: .95 !important;
             }
-            .notes-board { gap: 40px 24px; padding: 6vh 20px 12vh; }
-            .polaroid img { width: 200px; height: 200px; }
-            .notes-head { padding: 24px 20px 18px; }
-            #bgm-toggle, #notes-open, #notes-close, .gallery-back { min-height: 44px; padding: 12px 8px; }
             .lb-nav button { min-height: 44px; padding: 12px 10px; color: rgba(240,237,230,.55); }
             #lb-close { min-width: 44px; min-height: 44px; }
             .gallery-statement { font-size: 15px; }
-            .gh-right { gap: 14px; }
+        }
+
+        /* ── Descent space: the new series gets its own room ── */
+        #descent {
+            position: fixed; inset: 0; z-index: 600;
+            background:
+                radial-gradient(ellipse 90% 55% at 50% -5%, rgba(46, 84, 130, .30), transparent 60%),
+                radial-gradient(ellipse 60% 40% at 50% 110%, rgba(20, 30, 55, .35), transparent 60%),
+                #04060b;
+            overflow-y: auto; overflow-x: hidden;
+            scroll-snap-type: y proximity;
+            opacity: 0; visibility: hidden;
+            transition: opacity 1.2s ease, visibility 1.2s;
+        }
+        #descent.open { opacity: 1; visibility: visible; }
+        .descent-head {
+            max-width: 1100px; margin: 0 auto;
+            padding: 56px 56px 0;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 32px;
+        }
+        .descent-title {
+            font-family: 'Noto Serif KR', 'Noto Serif SC', Georgia, serif;
+            font-size: clamp(28px, 4vw, 52px); font-weight: 400;
+            line-height: 1.25; color: #dfe9f5; letter-spacing: .01em;
+        }
+        .descent-sub {
+            margin-top: 16px;
+            font-size: 15px; font-style: italic; font-weight: 300;
+            color: rgba(223, 233, 245, .55); line-height: 1.5;
+        }
+        .descent-works {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 16vh; padding: 12vh 6vw 16vh;
+        }
+        .descent-item {
+            opacity: var(--lit, .35);
+            scroll-snap-align: center;
+            transition: opacity 1.6s ease;
+        }
+        .descent-item img {
+            display: block; width: auto; height: auto;
+            max-width: 78vw; max-height: 88vh; max-height: 88svh;
+            box-shadow: 0 24px 90px rgba(0,0,0,.65);
+            cursor: pointer;
+        }
+        .descent-item.w1 img { max-width: 86vw; }
+        .descent-item.w2 img { max-width: 66vw; }
+        .descent-cap {
+            margin-top: 18px; text-align: center;
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: 13px; font-weight: 400; letter-spacing: .05em;
+            color: rgba(223, 233, 245, .55);
+        }
+        /* a long stretch of empty dark, and one line that only surfaces when you are inside it */
+        .descent-silence {
+            width: 100%;
+            min-height: 110vh; min-height: 110svh;
+            display: flex; align-items: center; justify-content: center;
+            scroll-snap-align: center;
+            text-align: center; padding: 0 8vw;
+        }
+        .descent-silence span {
+            font-family: 'Noto Serif KR', 'Noto Serif SC', Georgia, serif;
+            font-size: clamp(16px, 1.6vw, 21px); font-weight: 400; letter-spacing: .08em;
+            color: rgba(223, 233, 245, .7);
+            opacity: calc((var(--lit, .35) - .35) * 1.54);
+            transition: opacity 1.6s ease;
+        }
+        .descent-foot {
+            max-width: 1100px; margin: 0 auto; padding: 0 56px 80px;
+            display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+        }
+        .descent-foot-title {
+            font-family: 'Noto Serif KR', Georgia, serif;
+            font-size: 15px; color: rgba(223, 233, 245, .5);
+        }
+        @media (max-width: 768px) {
+            .descent-head { padding: 28px 24px 0; }
+            .descent-works { padding: 8vh 20px 14vh; gap: 10vh; }
+            .descent-item img, .descent-item.w1 img, .descent-item.w2 img { max-width: 92vw; }
+            .descent-foot { padding: 0 24px 56px; }
+            .descent-silence { min-height: 90vh; min-height: 90svh; }
         }
     </style>
 </head>
@@ -746,17 +694,13 @@
 
 <div id="topbar">
     <a class="tb-logo" href="https://www.instagram.com/xzua.no?igsh=dTl2YzI2ZXNnbWpk" target="_blank" rel="noopener noreferrer">yeong</a>
-    <div class="tb-right">
-        <button id="notes-open">notes</button>
-        <button id="bgm-toggle">music · off</button>
-    </div>
 </div>
 
 <div id="room">
 
 
     <div class="piece" id="p-ecstasy" data-series="ecstasy" data-depth="1">
-        <div class="drift-a breathe">
+        <div class="drift-a">
             <div class="piece-inner">
                 <img src="Nothing but the Night.jpg" alt="Ecstasy that ends in nothing">
             </div>
@@ -766,7 +710,7 @@
     </div>
 
     <div class="piece" id="p-greydays" data-series="greydays" data-depth=".55">
-        <div class="drift-b breathe">
+        <div class="drift-b">
             <div class="piece-inner">
                 <img src="My body holds a river.jpg" alt="grey days">
             </div>
@@ -775,7 +719,7 @@
     </div>
 
     <div class="piece" id="p-elsewhere" data-series="elsewhere" data-depth="1.25">
-        <div class="drift-c breathe">
+        <div class="drift-c">
             <div class="piece-inner">
                 <img src="I saw the cracks in your halo and stayed.jpg" alt="elsewhere">
             </div>
@@ -785,7 +729,7 @@
     </div>
 
     <div class="piece" id="p-untitled" data-series="untitled" data-depth="1.7">
-        <div class="drift-b breathe">
+        <div class="drift-b">
             <div class="piece-inner">
                 <img src="Clean us like the rain in spring.png" alt="Untitled">
             </div>
@@ -794,7 +738,7 @@
     </div>
 
     <div class="piece" id="p-growth" data-series="growth" data-depth=".5">
-        <div class="drift-a breathe">
+        <div class="drift-a">
             <div class="piece-inner">
                 <img src="The flowers don't know I'm dying here.jpg" alt="Let me know">
             </div>
@@ -804,7 +748,7 @@
     </div>
 
     <div class="piece" id="p-dream" data-series="dream" data-depth=".75">
-        <div class="drift-c breathe">
+        <div class="drift-c">
             <div class="piece-inner">
                 <img src="mmexport269b5266828106f76bea3bfb92356f75_1777309536855.png" alt="Dream Only">
             </div>
@@ -812,28 +756,50 @@
         </div>
     </div>
 
+    <div class="piece" id="p-imsanbu" data-series="imsanbu" data-depth=".9">
+        <div class="drift-b">
+            <div class="piece-inner">
+                <img src="no.07.jpg" alt="임산부부터 생각난 내 자신">
+            </div>
+            <span class="piece-label">임산부부터 생각난 내 자신</span>
+        </div>
+    </div>
+
 </div>
 
 <div id="gallery">
-    <div class="gallery-header">
-        <div class="gh-left">
-            <h2 class="gallery-series-name" id="gallery-title"></h2>
-            <p class="gallery-statement" id="gallery-statement"></p>
-        </div>
-        <div class="gh-right">
-            <span class="gallery-count" id="gallery-count"></span>
-            <button class="gallery-back" id="gallery-back">← back to room</button>
-        </div>
+    <div class="gallery-bar">
+        <span class="gallery-count" id="gallery-count"></span>
+    </div>
+    <div class="gallery-intro">
+        <h2 class="gallery-series-name" id="gallery-title"></h2>
+        <p class="gallery-statement" id="gallery-statement"></p>
     </div>
     <div class="gallery-works" id="gallery-works"></div>
 </div>
 
-<div id="notes">
-    <div class="notes-head">
-        <span class="nh-title">field notes<small>scraps, rules & things i can't throw away</small></span>
-        <button id="notes-close">← back to room</button>
+<div id="descent">
+    <div class="descent-head">
+        <div>
+            <h2 class="descent-title" id="descent-title"></h2>
+            <p class="descent-sub" id="descent-sub"></p>
+        </div>
     </div>
-    <div class="notes-board" id="notes-board"></div>
+    <div class="descent-works" id="descent-works"></div>
+    <div class="descent-foot">
+        <span class="descent-foot-title">임산부부터 생각난 내 자신</span>
+    </div>
+</div>
+
+<!-- ═══════════ ABOUT / CONTACT — FOR THE ARTIST TO FILL IN ═══════════
+     This slot is switched off, so visitors see nothing until you complete it:
+       1. Replace ABOUT_TEXT_PLACEHOLDER with one or two sentences in your own words.
+       2. Replace YOUR-EMAIL-HERE with your real email (in both the href and the visible text).
+       3. Delete the word  hidden  from the opening <div> tag. It then fades in at the bottom of the room.
+     ══════════════════════════════════════════════════════════════════ -->
+<div id="footer" hidden>
+    <span class="footer-about">ABOUT_TEXT_PLACEHOLDER</span>
+    <a href="mailto:YOUR-EMAIL-HERE">YOUR-EMAIL-HERE</a>
 </div>
 
 <div id="lb">
@@ -852,10 +818,6 @@
     </div>
 </div>
 
-<audio id="bgm" loop preload="auto">
-    <source src="Kanye West - Moon.mp3" type="audio/mpeg">
-</audio>
-
 <script>
 // ── FIX: wait for webfonts before the cover animates in ──
 // (stops the flash where fallback Georgia snaps into Cormorant)
@@ -869,7 +831,8 @@
         Promise.all([
             document.fonts.load('italic 300 80px "Cormorant Garamond"'),
             document.fonts.load('300 12px "DM Mono"'),
-            document.fonts.load('400 20px "Caveat"')
+            document.fonts.load('400 20px "Caveat"'),
+            document.fonts.load('600 40px "Noto Serif KR"')
         ]).catch(function(){}).then(function() {
             document.fonts.ready.then(ready);
         });
@@ -897,8 +860,8 @@ const seriesData = {
         name: 'Untitled',
         statement: 'two paintings that never got named.',
         works: [
-            { src: "Clean us like the rain in spring.png", title: "Clean us like the rain in spring", year: '2025', medium: 'Oil on Canvas' },
-            { src: "Hiding in a disguise of an ever giving flower.png", title: "Hiding in a disguise of an ever giving flower", year: '2025', medium: 'Oil on Canvas' }
+            { src: "Clean us like the rain in spring.png", title: "Clean us like the rain in spring", year: '2025', medium: 'Oil on canvas' },
+            { src: "Hiding in a disguise of an ever giving flower.png", title: "Hiding in a disguise of an ever giving flower", year: '2025', medium: 'Oil on canvas' }
         ]
     },
     ecstasy: {
@@ -908,7 +871,7 @@ const seriesData = {
             { src: "Nothing but the Night.jpg", title: "Nothing but the Night", year: '2024', medium: 'Lithograph on paper' },
             { src: "The Running and Nothing.jpg", title: "The Running and Nothing Else", year: '2024', medium: 'Lithograph on paper' },
             { src: "No feelings Just lies Everywhere.jpg", title: "No feelings Just lies Everywhere", year: '2024', medium: 'Lithograph on paper' },
-            { src: "They take my body Steal my thoughts. Call it justice Call me guilty.jpeg", title: "They take my body Steal my thoughts Call it justice Call me guilty", year: '2024', medium: 'Lithograph on paper' },
+            { src: "They take my body Steal my thoughts. Call it justice Call me guilty.jpeg", title: "They take my body Steal my thoughts. Call it justice Call me guilty", year: '2024', medium: 'Lithograph on paper' },
             { src: "Mystery Remains.jpg", title: "Mystery Remains", year: '2024', medium: 'Lithograph on paper' },
             { src: "Give me everything.jpg", title: "Give me everything", year: '2019', medium: 'Lithograph on paper' }
         ]
@@ -917,36 +880,36 @@ const seriesData = {
         name: 'grey days',
         statement: 'the colour of a week that would not lift.',
         works: [
-            { src: "That's where I wanna be.jpg", title: "That's where I wanna be", year: '2018', medium: 'Oil on Canvas' },
+            { src: "That's where I wanna be.jpg", title: "That's where I wanna be", year: '2018', medium: 'Oil on canvas' },
             { src: "s There Someone Else.jpg", title: "Is There Someone Else?", year: '2022', medium: 'Oil on linen' },
             { src: "Beyond the Bars the Water Sings.jpg", title: "Beyond the Bars the Water Sings", year: '2022', medium: 'Oil on canvas' },
             { src: "My body holds a river.jpg", title: "My body holds a river", year: '2022', medium: 'Oil on paper' },
-            { src: "For You a Thousand Times Over.jpg", title: "For You, a Thousand Times Over", year: '2021', medium: 'Mixed Media on Paper' }
+            { src: "For You a Thousand Times Over.jpg", title: "For You, a Thousand Times Over", year: '2021', medium: 'Mixed media on paper' }
         ]
     },
     elsewhere: {
         name: 'elsewhere',
         statement: 'painted from inside the crack in the halo.',
         works: [
-            { src: "Breathe Air without weight.png", title: "Breathe Air without weight", year: '2025', medium: 'Oil on Canvas' },
-            { src: "I saw the cracks in your halo and stayed.jpg", title: "I saw the cracks in your halo and stayed", year: '2025', medium: 'Oil on Canvas' },
-            { src: "我怀疑人们的生活 有所掩饰.png", title: "我怀疑人们的生活 有所掩饰", year: '2025', medium: 'Oil on Canvas' },
-            { src: "They don't want me They want my performance.jpg", title: "They don't want me They want my performance", year: '2025', medium: 'Oil on Canvas' },
-            { src: "Soft Under Dim Light.png", title: "Soft Under Dim Light", year: '2025', medium: 'Oil on Canvas' },
-            { src: "Almost there Almost gone.jpg", title: "Almost there Almost gone", year: '2025', medium: 'Oil on Canvas' }
+            { src: "Breathe Air without weight.png", title: "Breathe Air without weight", year: '2025', medium: 'Oil on canvas' },
+            { src: "I saw the cracks in your halo and stayed.jpg", title: "I saw the cracks in your halo and stayed", year: '2025', medium: 'Oil on canvas' },
+            { src: "我怀疑人们的生活 有所掩饰.png", title: "我怀疑人们的生活 有所掩饰", year: '2025', medium: 'Oil on canvas' },
+            { src: "They don't want me They want my performance.jpg", title: "They don't want me They want my performance", year: '2025', medium: 'Oil on canvas' },
+            { src: "Soft Under Dim Light.png", title: "Soft Under Dim Light", year: '2025', medium: 'Oil on canvas' },
+            { src: "Almost there Almost gone.jpg", title: "Almost there Almost gone", year: '2025', medium: 'Oil on canvas' }
         ]
     },
     growth: {
         name: 'Let me know Do I still got time to grow',
         statement: 'an archive of becoming, 2019.',
         works: [
-            { src: "Growth Archive.jpg", title: "Growth Archive", year: '2019', medium: 'Mixed Media on Paper' },
-            { src: "00 00.jpg", title: "00:00", year: '2019', medium: 'Oil on Canvas' },
-            { src: "Stuck in the ticking.jpg", title: "Stuck in the ticking", year: '2019', medium: 'Watercolor on Paper' },
-            { src: "This can't be right.jpg", title: "This can't be right", year: '2019', medium: 'Watercolor on Paper' },
-            { src: "No One  Not One Gone.jpg", title: "No One Not One Gone?", year: '2019', medium: 'Mixed Media on Paper' },
-            { src: "It gets better' but when.jpg", title: "It gets better but when?", year: '2019', medium: 'Mixed Media on Paper' },
-            { src: "Growth Archive 2.jpg", title: "Growth Archive 2", year: '2019', medium: 'Mixed Media on Paper' },
+            { src: "Growth Archive.jpg", title: "Growth Archive", year: '2019', medium: 'Mixed media on paper' },
+            { src: "00 00.jpg", title: "00:00", year: '2019', medium: 'Oil on canvas' },
+            { src: "Stuck in the ticking.jpg", title: "Stuck in the ticking", year: '2019', medium: 'Watercolor on paper' },
+            { src: "This can't be right.jpg", title: "This can't be right", year: '2019', medium: 'Watercolor on paper' },
+            { src: "No One  Not One Gone.jpg", title: "No One Not One Gone?", year: '2019', medium: 'Mixed media on paper' },
+            { src: "It gets better' but when.jpg", title: "It gets better but when?", year: '2019', medium: 'Mixed media on paper' },
+            { src: "Growth Archive 2.jpg", title: "Growth Archive 2", year: '2019', medium: 'Mixed media on paper' },
             { src: "hold up hold up.jpg", title: "hold up hold up", year: '2019', medium: 'Watercolor on paper' },
             { src: "The flowers don't know I'm dying here.jpg", title: "The flowers don't know I'm dying here", year: '2019', medium: 'Watercolor and colored pencil on paper' },
             { src: "No Child Left Behind.jpg", title: "No Child Left Behind", year: '2019', medium: 'Watercolor on paper' },
@@ -959,61 +922,23 @@ const seriesData = {
         works: [
             { src: "mmexport269b5266828106f76bea3bfb92356f75_1777309536855.png", title: "In this world right now I only have you", year: '2018', medium: 'Procreate on iPad' }
         ]
+    },
+    imsanbu: {
+        name: '임산부부터 생각난 내 자신',
+        statement: '在成为我自己之前',
+        space: 'descent',
+        works: [
+            { src: "no.01.jpg", title: "no. 01", year: '', medium: '' },
+            { src: "no.02.jpg", title: "no. 02", year: '', medium: '' },
+            { src: "no.03.jpg", title: "no. 03", year: '', medium: '' },
+            { src: "no.04.jpg", title: "no. 04", year: '', medium: '' },
+            { src: "no.05.jpg", title: "no. 05", year: '', medium: '' },
+            { src: "no.06.jpg", title: "no. 06", year: '', medium: '' },
+            { src: "no.07.jpg", title: "no. 07", year: '', medium: '' }
+        ]
     }
 };
 
-// ── Field Notes: put anything you want in here ──
-// polaroid: { type:'polaroid', src:'photo.jpg', caption:'handwritten line' }
-// card:     { type:'card', title:'title', lines:['line one','line two'] }
-// ticket:   { type:'ticket', kicker:'ADMIT ONE', title:'the night shift' }
-const fieldNotes = [
-    { type: 'polaroid', src: '00 00.jpg', caption: 'midnight oil, 2019' },
-    { type: 'ticket', kicker: 'admit one', title: 'the night shift' },
-    { type: 'polaroid', src: 'Stuck in the ticking.jpg', caption: 'stuck, but painting' },
-    { type: 'card', title: 'currently', lines: ['oil on canvas.', 'too many grey days.', 'working through it,', 'one layer at a time.'] },
-    { type: 'polaroid', src: 'My body holds a river.jpg', caption: 'my body holds a river' }
-];
-
-function escapeHtml(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-function renderNotes() {
-    const board = document.getElementById('notes-board');
-    const rotations = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'];
-    board.innerHTML = '';
-    fieldNotes.forEach((n, i) => {
-        const rot = rotations[i % rotations.length];
-        let el;
-        if (n.type === 'polaroid') {
-            el = document.createElement('figure');
-            el.className = 'polaroid ' + rot;
-            const img = document.createElement('img');
-            img.src = n.src; img.alt = n.caption;
-            const cap = document.createElement('figcaption');
-            cap.textContent = n.caption;
-            el.appendChild(img); el.appendChild(cap);
-        } else if (n.type === 'card') {
-            el = document.createElement('div');
-            el.className = 'scrap-card ' + rot;
-            const h = document.createElement('h4');
-            h.textContent = n.title;
-            const p = document.createElement('p');
-            p.innerHTML = n.lines.map(escapeHtml).join('<br>');
-            el.appendChild(h); el.appendChild(p);
-        } else if (n.type === 'ticket') {
-            el = document.createElement('div');
-            el.className = 'ticket ' + rot;
-            const k = document.createElement('span');
-            k.textContent = n.kicker;
-            const t = document.createElement('strong');
-            t.textContent = n.title;
-            el.appendChild(k); el.appendChild(t);
-        } else { return; }
-        board.appendChild(el);
-    });
-}
-renderNotes();
 
 const entrance  = document.getElementById('entrance');
 const topbar    = document.getElementById('topbar');
@@ -1023,7 +948,10 @@ const gTitle    = document.getElementById('gallery-title');
 const gStatement = document.getElementById('gallery-statement');
 const gCount    = document.getElementById('gallery-count');
 const gWorks    = document.getElementById('gallery-works');
-const gBack     = document.getElementById('gallery-back');
+const descent   = document.getElementById('descent');
+const dTitle    = document.getElementById('descent-title');
+const dSub      = document.getElementById('descent-sub');
+const dWorks    = document.getElementById('descent-works');
 const lb        = document.getElementById('lb');
 const lbImg     = document.getElementById('lb-img');
 const lbClickZone = document.getElementById('lb-click-zone');
@@ -1033,14 +961,8 @@ const lbMeta    = document.getElementById('lb-meta');
 const lbClose   = document.getElementById('lb-close');
 const lbPrev    = document.getElementById('lb-prev');
 const lbNext    = document.getElementById('lb-next');
-const bgmToggle = document.getElementById('bgm-toggle');
-const bgm       = document.getElementById('bgm');
-const notes     = document.getElementById('notes');
-const notesOpen = document.getElementById('notes-open');
-const notesClose= document.getElementById('notes-close');
 const pieces    = document.querySelectorAll('.piece');
 
-let bgmPlaying = false;
 let currentWorks = [];
 let currentLbIdx = 0;
 
@@ -1055,7 +977,7 @@ let rx = cx, ry = cy, sx = cx, sy = cy;
 // ── Lamp lighting, per-piece depth parallax, idle hush ──
 // The lamp (spotlight) decides how lit each piece is. Pieces rest dim and come up as the
 // lamp nears them. Each piece also drifts against the cursor by its own depth. After a few
-// seconds of stillness the room "hushes": lamp shrinks, notes fade, music ducks.
+// seconds of stillness the room "hushes": lamp shrinks.
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobileView = () => window.innerWidth <= 768;
 const lampState = { k: 1, hushed: false, px: 0, py: 0, tx: 0, ty: 0 };
@@ -1101,14 +1023,6 @@ function stage(roomOn) {
     }
     lampState.k += ((shouldHush ? .45 : 1) - lampState.k) * .03;
 
-    // music ducks while hushed, returns when you move
-    if (bgmPlaying) {
-        const target = shouldHush ? .08 : .25;
-        if (Math.abs(bgm.volume - target) > .002) {
-            bgm.volume = Math.min(1, Math.max(0, bgm.volume + (target - bgm.volume) * .03));
-        }
-    }
-
     // per-piece depth parallax
     const parallaxOn = finePointer && !mobile && !reduceMotion;
     if (!parallaxOn) {
@@ -1133,48 +1047,70 @@ function stage(roomOn) {
         pieceList.forEach(o => {
             const r = o.el.getBoundingClientRect();
             setLit(o, 1 - Math.abs(r.top + r.height/2 - mid) / R);
+            o.el.style.setProperty('--shx', 0);
+            o.el.style.setProperty('--shy', 12);
             // gentle scroll parallax: pieces drift against the scroll by a few px
             if (o.inner && !reduceMotion) {
                 o.inner.style.transform = 'translateY(' + ((r.top + r.height/2 - mid) * -0.045).toFixed(1) + 'px)';
             }
         });
     } else if (!finePointer) {
-        pieceList.forEach(o => setLit(o, .85));    // touch tablets in the desktop layout: no lamp, keep it readable
+        pieceList.forEach(o => { setLit(o, .85); o.el.style.setProperty('--shx', 0); o.el.style.setProperty('--shy', 12); });    // touch tablets in the desktop layout: no lamp, keep it readable
     } else {
         const R = LAMP_RADIUS * lampState.k;
-        pieceList.forEach(o => setLit(o, 1 - Math.hypot(o.cx + o.ox - sx, o.cy + o.oy - sy) / R));
+        pieceList.forEach(o => {
+            setLit(o, 1 - Math.hypot(o.cx + o.ox - sx, o.cy + o.oy - sy) / R);
+            // shadows lean away from the lamp
+            o.el.style.setProperty('--shx', ((o.cx + o.ox - sx) / R * 18).toFixed(1));
+            o.el.style.setProperty('--shy', ((o.cy + o.oy - sy) / R * 18).toFixed(1));
+        });
     }
 }
 // ── Charcoal trail ──
 // Moving the cursor lays down faint charcoal-like strokes; they fade over ~3s.
+// Strokes are stored with timestamps and redrawn each frame at an alpha based
+// on age, so they always fade to nothing (a low-alpha destination-out fill
+// stalls around 21/255 and leaves permanent faint scratches).
 // When the room hushes you are not moving, so no new marks are made.
 const sCan = document.getElementById('strokes');
 const sCtx = sCan.getContext('2d');
+const STROKE_LIFE = 3000; // ms until a stroke has fully faded
 let sLast = null;
-function sizeStrokes() { sCan.width = window.innerWidth; sCan.height = window.innerHeight; }
+let sStrokes = []; // {x1,y1,x2,y2,t}
+// the canvas is rendered at device pixels (capped at 2×) but drawn in CSS pixels, so marks stay crisp on retina
+function sizeStrokes() {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    sCan.width  = Math.round(window.innerWidth  * d);
+    sCan.height = Math.round(window.innerHeight * d);
+    sCtx.setTransform(d, 0, 0, d, 0, 0);
+}
 sizeStrokes();
 window.addEventListener('resize', sizeStrokes);
 function strokeFrame(active) {
-    sCtx.globalCompositeOperation = 'destination-out';
-    sCtx.fillStyle = 'rgba(0,0,0,0.022)';
-    sCtx.fillRect(0, 0, sCan.width, sCan.height);
-    sCtx.globalCompositeOperation = 'source-over';
-    if (!active || reduceMotion || !finePointer) { sLast = null; return; }
+    const now = performance.now();
+    sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (!active || reduceMotion || !finePointer) { sLast = null; sStrokes = []; return; }
     if (sLast) {
         const dist = Math.hypot(cx - sLast.x, cy - sLast.y);
         if (dist > 1 && dist < 240) {
-            sCtx.lineCap = 'round';
-            sCtx.strokeStyle = 'rgba(238,233,220,0.10)';
-            sCtx.lineWidth = 2.4;
-            sCtx.beginPath(); sCtx.moveTo(sLast.x, sLast.y); sCtx.lineTo(cx, cy); sCtx.stroke();
-            sCtx.strokeStyle = 'rgba(238,233,220,0.05)';
-            sCtx.lineWidth = 5.5;
-            sCtx.beginPath(); sCtx.moveTo(sLast.x + 1.5, sLast.y - 1); sCtx.lineTo(cx + 1.5, cy - 1); sCtx.stroke();
+            sStrokes.push({ x1: sLast.x, y1: sLast.y, x2: cx, y2: cy, t: now });
         }
     }
     sLast = { x: cx, y: cy };
+    sStrokes = sStrokes.filter(sg => now - sg.t < STROKE_LIFE);
+    sCtx.lineCap = 'round';
+    for (const sg of sStrokes) {
+        const life = 1 - (now - sg.t) / STROKE_LIFE; // 1 -> 0
+        sCtx.strokeStyle = 'rgba(238,233,220,' + (0.10 * life).toFixed(3) + ')';
+        sCtx.lineWidth = 2.4;
+        sCtx.beginPath(); sCtx.moveTo(sg.x1, sg.y1); sCtx.lineTo(sg.x2, sg.y2); sCtx.stroke();
+        sCtx.strokeStyle = 'rgba(238,233,220,' + (0.05 * life).toFixed(3) + ')';
+        sCtx.lineWidth = 5.5;
+        sCtx.beginPath(); sCtx.moveTo(sg.x1 + 1.5, sg.y1 - 1); sCtx.lineTo(sg.x2 + 1.5, sg.y2 - 1); sCtx.stroke();
+    }
 }
 
+const footerEl = document.getElementById('footer');
 if (cdot && cring) {
     document.addEventListener('mousemove', e => {
         cx = e.clientX; cy = e.clientY;
@@ -1187,42 +1123,21 @@ if (cdot && cring) {
         sx += (cx-sx)*.07; sy += (cy-sy)*.07;
         const roomOn = room.classList.contains('visible')
             && !gallery.classList.contains('open')
-            && !lb.classList.contains('open')
-            && !notes.classList.contains('open');
+            && !lb.classList.contains('open');
         stage(roomOn);
         strokeFrame(roomOn);
+        if (footerEl.classList.contains('visible') !== roomOn) footerEl.classList.toggle('visible', roomOn);
         spot.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + lampState.k.toFixed(3) + ')';
         spot.style.opacity = (roomOn && finePointer) ? (lampState.hushed ? '.55' : '1') : '0';
         requestAnimationFrame(loop);
     })();
-    const hovers = () => document.querySelectorAll('.piece, .gallery-back, #bgm-toggle, #notes-open, #notes-close, #lb-close, .lb-nav button, .work-item img, #lb-img');
-    document.addEventListener('mouseover', e => { if ([...hovers()].some(el=>el.contains(e.target))) cring.classList.add('hover'); });
-    document.addEventListener('mouseout',  e => { if ([...hovers()].some(el=>el.contains(e.target))) cring.classList.remove('hover'); });
-}
-
-// ── 3D Tilt on pieces (desktop only) ──
-if (finePointer) {
-    pieces.forEach(p => {
-        const inner = p.querySelector('.piece-inner');
-        let tX = 0, tY = 0, cX = 0, cY = 0, raf = null;
-        function render() {
-            cX += (tX - cX) * .18;
-            cY += (tY - cY) * .18;
-            inner.style.transform =
-                'rotateX(' + (-cY).toFixed(2) + 'deg) rotateY(' + cX.toFixed(2) + 'deg) scale(1.03)';
-            if (Math.abs(tX - cX) > .01 || Math.abs(tY - cY) > .01) {
-                raf = requestAnimationFrame(render);
-            } else { raf = null; }
-        }
-        function kick() { if (!raf) raf = requestAnimationFrame(render); }
-        p.addEventListener('mousemove', e => {
-            const r = inner.getBoundingClientRect();
-            const px = (e.clientX - r.left) / r.width - .5;
-            const py = (e.clientY - r.top) / r.height - .5;
-            tX = px * 10; tY = py * 10;
-            kick();
-        });
-        p.addEventListener('mouseleave', () => { tX = 0; tY = 0; kick(); });
+    const HOVER_SEL = '.piece, .gallery-series-name, .descent-title, .descent-foot-title, #lb-close, .lb-nav button, .work-item img, .descent-item img, #lb-img, #footer a';
+    document.addEventListener('mouseover', e => {
+        if (e.target.closest && e.target.closest(HOVER_SEL)) cring.classList.add('hover');
+    });
+    document.addEventListener('mouseout', e => {
+        const from = e.target.closest && e.target.closest(HOVER_SEL);
+        if (from && !(e.relatedTarget && from.contains(e.relatedTarget))) cring.classList.remove('hover');
     });
 }
 
@@ -1236,8 +1151,7 @@ document.addEventListener('mousemove', e => {
 
 // ── Enter ──
 entrance.addEventListener('click', () => {
-    bgm.volume = 0.25;
-    bgm.play().then(() => { bgmPlaying = true; bgmToggle.textContent = 'music · on'; }).catch(()=>{});
+    lampState.k = 0; // the lamp switches on from black as the room appears
     entrance.classList.add('gone');
     setTimeout(() => {
         room.classList.add('visible');
@@ -1245,26 +1159,13 @@ entrance.addEventListener('click', () => {
     }, 200);
 }, { once: true });
 
-// ── BGM ──
-bgmToggle.addEventListener('click', e => {
-    e.stopPropagation();
-    if (bgmPlaying) { bgm.pause(); bgmToggle.textContent = 'music · off'; }
-    else            { bgm.play();  bgmToggle.textContent = 'music · on';  }
-    bgmPlaying = !bgmPlaying;
-});
-
-// ── Field Notes ──
-notesOpen.addEventListener('click', e => {
-    e.stopPropagation();
-    notes.classList.add('open');
-});
-notesClose.addEventListener('click', () => notes.classList.remove('open'));
 
 // ── Open Series ──
 let galleryObs = null, countObs = null;
 function openSeries(key) {
     const s = seriesData[key];
     if (!s) return;
+    if (s.space === 'descent') return openDescent(key);
     currentWorks = s.works;
     gTitle.textContent = s.name;
     gStatement.textContent = s.statement || '';
@@ -1280,7 +1181,7 @@ function openSeries(key) {
         item.dataset.idx = i;
         item.innerHTML = `
             <div class="work-frame">
-                <img src="${w.src}" alt="${w.title}" loading="lazy">
+                <img src="${w.src}" alt="${w.title}" loading="${i === 0 ? 'eager' : 'lazy'}">
                 <div class="work-info">
                     <span class="work-title">${w.title}</span>
                     <span class="work-meta">${w.year}<br>${w.medium}</span>
@@ -1296,6 +1197,7 @@ function openSeries(key) {
 
     gallery.classList.add('open');
     gallery.scrollTop = 0;
+    queueScrollLight();
 
     if(window.innerWidth <= 768) {
         document.documentElement.style.overflow = 'hidden';
@@ -1313,6 +1215,88 @@ function openSeries(key) {
     setTimeout(() => gWorks.querySelectorAll('.work-item').forEach(el => { galleryObs.observe(el); countObs.observe(el); }), 100);
 }
 
+// ── Descent space: the new series' own room ──
+let descentObs = null;
+function openDescent(key) {
+    const s = seriesData[key];
+    if (!s) return;
+    currentWorks = s.works;
+    dTitle.textContent = s.name;
+    dSub.textContent = s.statement || '';
+    dWorks.innerHTML = '';
+    if (descentObs) descentObs.disconnect();
+    s.works.forEach((w, i) => {
+        const item = document.createElement('div');
+        item.className = 'descent-item w' + (i % 3);
+        const img = document.createElement('img');
+        img.src = w.src; img.alt = w.title; img.loading = (i === 0 ? 'eager' : 'lazy');
+        img.addEventListener('click', () => openLb(i));
+        const cap = document.createElement('div');
+        cap.className = 'descent-cap';
+        cap.textContent = w.title;
+        item.appendChild(img);
+        item.appendChild(cap);
+        dWorks.appendChild(item);
+        if (i === 4) {
+            // the silence: empty dark, then one line — the series' own statement (no new text invented)
+            const v = document.createElement('div');
+            v.className = 'descent-silence';
+            v.setAttribute('aria-hidden', 'true');
+            const line = document.createElement('span');
+            line.textContent = s.silence || s.statement || '';
+            v.appendChild(line);
+            dWorks.appendChild(v);
+        }
+    });
+    descent.classList.add('open');
+    descent.scrollTop = 0;
+    queueScrollLight();
+    if (window.innerWidth <= 768) {
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+    }
+    descentObs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.08 });
+    setTimeout(() => dWorks.querySelectorAll('.descent-item').forEach(el => descentObs.observe(el)), 100);
+}
+function closeDescent() {
+    descent.classList.remove('open');
+    if (window.innerWidth <= 768) {
+        document.documentElement.style.overflowY = 'auto';
+        document.body.style.overflowY = 'auto';
+    }
+    unlockRoom(600);
+}
+
+// ── Lamp light in the scroll rooms: the work nearest the viewport centre is
+// fully lit, neighbours rest around .35; slow opacity-only light-up.
+function updateScrollLight(container, selector) {
+    if (!container) return;
+    const mid = container.clientHeight / 2;
+    const R = container.clientHeight * 0.7;
+    const cRect = container.getBoundingClientRect();
+    container.querySelectorAll(selector).forEach(el => {
+        const r = el.getBoundingClientRect();
+        const d = Math.abs((r.top - cRect.top) + r.height / 2 - mid) / R;
+        const v = Math.max(.35, Math.min(1, 1 - d));
+        el.style.setProperty('--lit', v.toFixed(3));
+    });
+}
+let scrollLightTicking = false;
+function queueScrollLight() {
+    if (scrollLightTicking) return;
+    scrollLightTicking = true;
+    requestAnimationFrame(() => {
+        scrollLightTicking = false;
+        updateScrollLight(gallery, '.work-item');
+        updateScrollLight(descent, '.descent-item, .descent-silence');
+    });
+}
+gallery.addEventListener('scroll', queueScrollLight, { passive: true });
+descent.addEventListener('scroll', queueScrollLight, { passive: true });
+window.addEventListener('resize', queueScrollLight);
+
 // a series with a single work goes straight into the lightbox;
 // multi-work series cross-fade through a shared-element view transition when available
 function openPieceTarget(p) {
@@ -1324,16 +1308,28 @@ function openPieceTarget(p) {
         return;
     }
     const img = p.querySelector('img');
-    if (document.startViewTransition && img) {
-        img.style.viewTransitionName = 'piece-hero';
-        const vt = document.startViewTransition(() => openSeries(p.dataset.series));
-        requestAnimationFrame(() => {
-            const f = gWorks.querySelector('.work-item img');
-            if (f) f.style.viewTransitionName = 'piece-hero';
+    if (document.startViewTransition && img && !reduceMotion) {
+        const isDescent = s.space === 'descent';
+        const panel = isDescent ? descent : gallery;
+        const host  = isDescent ? dWorks : gWorks;
+        const imgSel = isDescent ? '.descent-item img' : '.work-item img';
+        img.style.viewTransitionName = 'piece-hero';           // old state: the piece in the room
+        const vt = document.startViewTransition(async () => {
+            // Everything the NEW snapshot needs happens here, before it is captured:
+            panel.classList.add('vt-instant');                 // appear at once, the transition does the fading
+            openSeries(p.dataset.series);
+            updateScrollLight(panel, isDescent ? '.descent-item, .descent-silence' : '.work-item');  // first work fully lit
+            const f = host.querySelector(imgSel);
+            if (f) {
+                img.style.viewTransitionName = '';             // a name may live on only one element per state,
+                f.style.viewTransitionName = 'piece-hero';     // otherwise the whole transition is skipped
+                try { await Promise.race([f.decode(), new Promise(r => setTimeout(r, 700))]); } catch (e) {}
+            }
         });
         vt.finished.finally(() => {
+            panel.classList.remove('vt-instant');
             img.style.viewTransitionName = '';
-            const f = gWorks.querySelector('.work-item img');
+            const f = host.querySelector(imgSel);
             if (f) f.style.viewTransitionName = '';
         });
     } else {
@@ -1357,7 +1353,7 @@ pieces.forEach(p => {
             p.style.top  = '50vh';
             p.style.left = '50vw';
             p.style.transform = 'translate(-50%,-50%) scale(1.1)';
-            setTimeout(() => openPieceTarget(p), 900);
+            setTimeout(() => openPieceTarget(p), 1000);   // = the 1s flight to centre, so the old snapshot is the finished pose
         } else {
             openPieceTarget(p);
         }
@@ -1386,7 +1382,8 @@ function unlockRoom(delay) {
         }
     }, delay);
 }
-gBack.addEventListener('click', () => {
+// No back button: tap the series title (or press Esc) to return to the room.
+function closeGallery() {
     gallery.classList.remove('open');
 
     if(window.innerWidth <= 768) {
@@ -1395,7 +1392,10 @@ gBack.addEventListener('click', () => {
     }
 
     unlockRoom(600);
-});
+}
+gTitle.addEventListener('click', closeGallery);
+dTitle.addEventListener('click', closeDescent);
+document.querySelector('.descent-foot-title').addEventListener('click', closeDescent);
 
 // ── Lightbox ──
 // Zoom model: scale `s` and pan (tx, ty) are applied to #lb-img as translate() scale() about
@@ -1536,7 +1536,7 @@ function renderLbContent(w) {
     lbImg.src = w.src;
     lbImg.onload = () => lbImg.classList.add('shown');
     lbTitle.textContent = w.title;
-    lbMeta.textContent  = `${w.year} — ${w.medium}`;
+    lbMeta.textContent  = [w.year, w.medium].filter(Boolean).join(' — ');
     lbCaption.classList.add('shown');
 }
 
@@ -1546,7 +1546,7 @@ function closeLb() {
     lbCaption.classList.remove('shown');
     setTimeout(() => { lbImg.src = ''; lbReset(false); }, 400);
     // opened straight from the room (single-work series)? free the room again
-    if (!gallery.classList.contains('open') && room.classList.contains('locked')) unlockRoom(150);
+    if (!gallery.classList.contains('open') && !descent.classList.contains('open') && room.classList.contains('locked')) unlockRoom(150);
 }
 
 function lbGo(dir) {
@@ -1579,8 +1579,8 @@ lbNext.addEventListener('click', (e) => { e.stopPropagation(); lbGo(1); });
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         if (lb.classList.contains('open')) closeLb();
-        else if (notes.classList.contains('open')) notes.classList.remove('open');
-        else if (gallery.classList.contains('open')) gBack.click();
+        else if (gallery.classList.contains('open')) closeGallery();
+        else if (descent.classList.contains('open')) closeDescent();
     }
     if (lb.classList.contains('open')) {
         if (e.key === 'ArrowLeft')  lbGo(-1);
