@@ -245,9 +245,9 @@
         /* THE HANG — three anchors share one eye line (centres at 52vh, evenly spaced at 20 / 50 / 80vw);
            the four smaller works sit off the line, high and low, so the eye travels between them. */
         #p-ecstasy   { top: 52vh; left: 20vw; width: clamp(100px, 13vw, 200px); z-index: 11; }                     /* anchor */
-        #p-untitled  { top: 52vh; left: 50vw; width: clamp(140px, 22vw, 310px);  z-index: 14; }                    /* anchor */
+        #p-untitled  { top: 21vh; left: 8vw;  width: clamp(90px, 12vw, 180px);   z-index: 10; }                    /* off the line · high left */
         #p-elsewhere { top: 52vh; left: 80vw; width: clamp(110px, 15vw, 230px);  z-index: 12; }                    /* anchor */
-        #p-imsanbu   { top: 21vh; left: 8vw;  width: clamp(90px, 12vw, 180px);   z-index: 10; }                    /* off the line · high left */
+        #p-imsanbu   { top: 52vh; left: 50vw; width: clamp(140px, 22vw, 310px);  z-index: 14; }                    /* anchor */
         #p-greydays  { top: 17vh; left: 67vw; width: clamp(70px, 8.5vw, 130px);  z-index: 7;  --blur: .7; --bk: .82; } /* off the line · high right */
         #p-growth    { top: 84vh; left: 35vw; width: clamp(60px, 7.5vw, 115px);  z-index: 6;  --blur: .8; --bk: .8; }  /* off the line · low left */
         #p-dream     { top: 82vh; left: 91vw; width: clamp(70px, 8vw, 125px);    z-index: 8;  --blur: .5; --bk: .86; } /* off the line · low right */
@@ -642,6 +642,35 @@
         }
         .descent-item.w1 img { max-width: 86vw; }
         .descent-item.w2 img { max-width: 66vw; }
+        /* the tree: one trunk down the middle, works branch off it left and right,
+           each growing out of the trunk as you scroll to it */
+        .descent-works { position: relative; }
+        .descent-works::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+            width: 1px; margin-left: -.5px;
+            background: linear-gradient(rgba(223,233,245,0), rgba(223,233,245,.28) 12%, rgba(223,233,245,.28) 88%, rgba(223,233,245,0));
+        }
+        .descent-item { position: relative; }
+        .descent-item img, .descent-item.w1 img, .descent-item.w2 img { max-width: 36vw; }
+        .descent-item.tl { align-self: flex-start; margin-left: 6vw; transform-origin: right center; }
+        .descent-item.tr { align-self: flex-end; margin-right: 6vw; transform-origin: left center; }
+        .descent-item::before { /* the branch */
+            content: ''; position: absolute; top: 40%; height: 1px;
+            width: calc(38vw - 100%);
+            background: rgba(223, 233, 245, .28);
+        }
+        .descent-item.tl::before { left: 100%; }
+        .descent-item.tr::before { right: 100%; }
+        .descent-item::after { /* the node where the branch meets the trunk */
+            content: ''; position: absolute; top: calc(40% - 3px);
+            width: 7px; height: 7px; border-radius: 50%;
+            background: rgba(223, 233, 245, .75);
+        }
+        .descent-item.tl::after { left: calc(38vw - 3px); }
+        .descent-item.tr::after { right: calc(38vw - 3px); }
+        /* grow: hidden until scrolled into view, then sprouts out of the trunk */
+        .descent-item { opacity: 0; transform: scale(.7); transition: opacity 1.6s ease, transform .9s cubic-bezier(.34,1.45,.5,1); }
+        .descent-item.in { opacity: var(--lit, .35); transform: scale(1); }
         .descent-cap {
             margin-top: 18px; text-align: center;
             font-family: 'Cormorant Garamond', Georgia, serif; font-size: 11px; font-weight: 400; letter-spacing: .05em;
@@ -673,7 +702,10 @@
         @media (max-width: 768px) {
             .descent-head { padding: 28px 24px 0; }
             .descent-works { padding: 8vh 20px 14vh; gap: 10vh; }
-            .descent-item img, .descent-item.w1 img, .descent-item.w2 img { max-width: 92vw; }
+            .descent-item img, .descent-item.w1 img, .descent-item.w2 img { max-width: 70vw; max-height: 70vh; max-height: 70svh; }
+            .descent-item.tl, .descent-item.tr { align-self: center; margin-left: 0; margin-right: 0; transform-origin: center; }
+            .descent-item::before { display: none; }
+            .descent-item.tl::after, .descent-item.tr::after { left: 50%; right: auto; top: -5vh; margin-left: -3px; }
             .descent-foot { padding: 0 24px 56px; }
             .descent-silence { min-height: 90vh; min-height: 90svh; }
         }
@@ -728,6 +760,15 @@
         <span class="note">i saw the cracks — and stayed<span class="note-date">oct 2025</span></span>
     </div>
 
+    <div class="piece" id="p-imsanbu" data-series="imsanbu" data-depth=".9">
+        <div class="drift-b">
+            <div class="piece-inner">
+                <img src="no.07.jpg" alt="임산부부터 생각난 내 자신">
+            </div>
+            <span class="piece-label">임산부부터 생각난 내 자신</span>
+        </div>
+    </div>
+
     <div class="piece" id="p-untitled" data-series="untitled" data-depth="1.7">
         <div class="drift-b">
             <div class="piece-inner">
@@ -756,14 +797,6 @@
         </div>
     </div>
 
-    <div class="piece" id="p-imsanbu" data-series="imsanbu" data-depth=".9">
-        <div class="drift-b">
-            <div class="piece-inner">
-                <img src="no.07.jpg" alt="임산부부터 생각난 내 자신">
-            </div>
-            <span class="piece-label">임산부부터 생각난 내 자신</span>
-        </div>
-    </div>
 
 </div>
 
@@ -928,13 +961,13 @@ const seriesData = {
         statement: '在成为我自己之前',
         space: 'descent',
         works: [
-            { src: "no.01.jpg", title: "no. 01", year: '', medium: '' },
-            { src: "no.02.jpg", title: "no. 02", year: '', medium: '' },
-            { src: "no.03.jpg", title: "no. 03", year: '', medium: '' },
-            { src: "no.04.jpg", title: "no. 04", year: '', medium: '' },
-            { src: "no.05.jpg", title: "no. 05", year: '', medium: '' },
-            { src: "no.06.jpg", title: "no. 06", year: '', medium: '' },
-            { src: "no.07.jpg", title: "no. 07", year: '', medium: '' }
+            { src: "no.01.jpg", title: "no. 01", year: '2026', medium: 'Oil on canvas' },
+            { src: "no.02.jpg", title: "no. 02", year: '2026', medium: 'Oil on canvas' },
+            { src: "no.03.jpg", title: "no. 03", year: '2026', medium: 'Oil on canvas' },
+            { src: "no.04.jpg", title: "no. 04", year: '2026', medium: 'Oil on canvas' },
+            { src: "no.05.jpg", title: "no. 05", year: '2026', medium: 'Oil on canvas' },
+            { src: "no.06.jpg", title: "no. 06", year: '2026', medium: 'Oil on canvas' },
+            { src: "no.07.jpg", title: "no. 07", year: '2026', medium: 'Oil on canvas' }
         ]
     }
 };
@@ -1237,7 +1270,7 @@ function openDescent(key) {
     if (descentObs) descentObs.disconnect();
     s.works.forEach((w, i) => {
         const item = document.createElement('div');
-        item.className = 'descent-item w' + (i % 3);
+        item.className = 'descent-item w' + (i % 3) + (i % 2 === 0 ? ' tl' : ' tr');
         const img = document.createElement('img');
         img.src = w.src; img.alt = w.title; img.loading = (i === 0 ? 'eager' : 'lazy');
         img.addEventListener('click', () => openLb(i));
