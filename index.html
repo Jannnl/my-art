@@ -301,6 +301,14 @@
         }
         /* the series title is the way back: no button, tap the name (Esc works too) */
         .gallery-series-name, .descent-title, .descent-foot-title { cursor: pointer; }
+        /* the bar keeps a small copy of the series name pinned at the top, so the
+           way back never scrolls away with the intro title (mobile has no Esc) */
+        .gallery-bar .bar-title {
+            margin: 0;
+            font-size: 15px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            max-width: 62vw;
+        }
         .gallery-series-name:hover, .descent-title:hover, .descent-foot-title:hover { opacity: .65; }
         /* hero morph: the geometry (group) and the cross-fade (old/new) must share one duration and
            easing, otherwise the image jumps to its place and then fades — that was the stutter. */
@@ -803,6 +811,7 @@
 
 <div id="gallery">
     <div class="gallery-bar">
+        <h2 class="gallery-series-name bar-title" id="gallery-bar-title"></h2>
         <span class="gallery-count" id="gallery-count"></span>
     </div>
     <div class="gallery-intro">
@@ -979,6 +988,7 @@ const topbar    = document.getElementById('topbar');
 const room      = document.getElementById('room');
 const gallery   = document.getElementById('gallery');
 const gTitle    = document.getElementById('gallery-title');
+const gBarTitle = document.getElementById('gallery-bar-title');
 const gStatement = document.getElementById('gallery-statement');
 const gCount    = document.getElementById('gallery-count');
 const gWorks    = document.getElementById('gallery-works');
@@ -1212,6 +1222,7 @@ function openSeries(key) {
     if (s.space === 'descent') return openDescent(key);
     currentWorks = s.works;
     gTitle.textContent = s.name;
+    gBarTitle.textContent = s.name;
     gStatement.textContent = s.statement || '';
     gWorks.innerHTML = '';
     if (galleryObs) galleryObs.disconnect();
@@ -1438,6 +1449,7 @@ function closeGallery() {
     unlockRoom(600);
 }
 gTitle.addEventListener('click', closeGallery);
+gBarTitle.addEventListener('click', closeGallery);
 dTitle.addEventListener('click', closeDescent);
 document.querySelector('.descent-foot-title').addEventListener('click', closeDescent);
 
